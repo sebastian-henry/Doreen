@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Doreen's Little Surprise ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fff8fc;
+    color: #b5319b;
+    overflow-x: hidden;
+}
+
+/* HERO SECTION WITH DOREEN'S PHOTO */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+
+    background: #fff0f7;
+    isolation: isolate;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -15px;
+
+    background: url("doreen.jpg") center 35% / cover no-repeat;
+
+    filter: blur(2px);
+    transform: scale(1.05);
+    z-index: -2;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+    135deg,
+    rgba(255, 225, 240, 0.55),
+    rgba(255, 255, 255, 0.48),
+    rgba(235, 215, 255, 0.55)
+);
+
+    z-index: -1;
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+    animation: appear 1.5s ease;
+}
+
+.top-label {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid #f3c6dd;
+    border-radius: 50px;
+    color: #c35c91;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    background: #ffffffaa;
+}
+
+.flower {
+    font-size: 75px;
+    animation: float 3s infinite ease-in-out;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 10vw, 82px);
+    color: #c84e8b;
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 6vw, 43px);
+    color: #c84e8b;
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.9;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #80677b;
+    max-width: 480px;
+    margin: auto;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #e879aa, #b85cbb);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 25px #d778aa44;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+}
+
+.scroll-note {
+    position: absolute;
+    z-index: 1;
+    bottom: 25px;
+    font-size: 12px;
+    color: #a15e89;
+}
+
+section {
+    padding: 85px 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.section-icon {
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.description {
+    color: #80677b;
+    line-height: 1.9;
+    max-width: 600px;
+    margin: auto;
+}
+
+.message-card {
+    background: white;
+    padding: 35px;
+    margin: 35px auto 0;
+    border-radius: 25px;
+    max-width: 650px;
+    box-shadow: 0 12px 40px #dba5c522;
+    line-height: 2;
+}
+
+/* INVITATION */
+
+.invitation {
+    background: linear-gradient(135deg, #ffe9f3, #f2eaff);
+}
+
+.secondary {
+    background: white;
+    color: #c84e8b;
+    box-shadow: 0 5px 20px #d778aa22;
+}
+
+#answer {
+    margin-top: 25px;
+    color: #bd4b8a;
+    font-weight: 700;
+}
+
+/* MUSIC */
+
+.music-section {
+    background: linear-gradient(135deg, #fce5f0, #eee5ff);
+}
+
+.music-card {
+    max-width: 420px;
+    margin: 35px auto 0;
+    background: white;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 15px 40px #dba5c533;
+}
+
+.album-art {
+    width: 100%;
+    max-width: 270px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.music-card h3 {
+    font-size: 25px;
+    color: #493044;
+}
+
+.artist {
+    color: #96758e;
+    margin-top: 5px;
+}
+
+.spotify-btn {
+    background: #1DB954;
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    padding: 15px 25px;
+    border-radius: 50px;
+    margin-top: 22px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.spotify-btn:hover {
+    background: #159447;
+    transform: scale(1.04);
+}
+
+/* GIFTS */
+
+.gift-section {
+    background: #fff8fc;
+}
+
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    max-width: 550px;
+    margin: 35px auto;
+}
+
+.gift {
+    background: white;
+    border: 2px solid #f6e2ee;
+    border-radius: 22px;
+    padding: 28px 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.gift:hover,
+.gift.active {
+    border-color: #d86ba2;
+    transform: translateY(-5px);
+    background: #fff0f7;
+}
+
+.gift-icon {
+    display: block;
+    font-size: 43px;
+    margin-bottom: 12px;
+}
+
+.gift strong {
+    color: #79546e;
+}
+
+#gift-result {
+    color: #c84e8b;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+/* FINAL MESSAGE */
+
+.final-section {
+    background: linear-gradient(135deg, #fff0f7, #f4edff);
+}
+
+footer {
+    background: #51374d;
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    z-index: 10;
+    pointer-events: none;
+    animation: rise 7s linear forwards;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 500px) {
+
+    .gift-grid {
+        gap: 12px;
+    }
+
+    .message-card {
+        padding: 25px 20px;
+    }
+
+    section {
+        padding: 70px 18px;
+    }
+
+    .hero::before {
+        background-position: center center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO SECTION -->
+
+<div class="hero">
+
+    <div class="hero-content">
+
+        <div class="top-label">
+            A SPECIAL SURPRISE FOR SOMEONE SPECIAL
+        </div>
+
+        <div class="flower">🌸</div>
+
+        <h1>Hello Doreen!</h1>
+
+        <p>
+            Sometimes, a little surprise is all it takes
+            to make someone's day beautiful.
+            And today, this little surprise is just for you.
+        </p>
+
+        <button class="btn" onclick="openSurprise()">
+            Open Your Surprise 💌
+        </button>
+
+    </div>
+
+    <div class="scroll-note">
+        MADE WITH LOVE BY SEBASTIAN ❤️
+    </div>
+
+</div>
+
+
+<!-- MESSAGE SECTION -->
+
+<section id="message">
+
+    <div class="container">
+
+        <div class="section-icon">💐</div>
+
+        <h2>A Little Message For You</h2>
+
+        <p class="description">
+            Doreen, I just wanted to create something
+            different to make you smile.
+            Sometimes the simplest things can make
+            beautiful memories.
+        </p>
+
+        <div class="message-card">
+
+            <p>
+                I'm glad we got to know each other.
+                I believe good friendship is one of
+                the beautiful things life gives us.
+                <br><br>
+                So, I have a little invitation for you...
+                😊
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INVITATION SECTION -->
+
+<section class="invitation">
+
+    <div class="container">
+
+        <div class="section-icon">🏡</div>
+
+        <h2>Can You Visit Me?</h2>
+
+        <p class="description">
+            I'd really love you to come over and say hello.
+            We could spend some time together,
+            have a nice conversation, laugh and enjoy
+            the day.
+            <br><br>
+            Would you like to come?
+        </p>
+
+        <button class="btn"
+        onclick="reply('Yes! I would love to come ❤️')">
+            Yes, I'd love to! ❤️
+        </button>
+
+        <button class="btn secondary"
+        onclick="reply('Maybe another day 😊')">
+            Maybe another day 😊
+        </button>
+
+        <div id="answer"></div>
+
+    </div>
+
+</section>
+
+
+<!-- MUSIC SECTION -->
+
+<section class="music-section">
+
+    <div class="container">
+
+        <div class="section-icon">🎧</div>
+
+        <h2>A Song For You</h2>
+
+        <p class="description">
+            Doreen, every special person deserves
+            a special song.
+            This one made me think of you. ❤️
+        </p>
+
+        <div class="music-card">
+
+            <img
+                class="album-art"
+                src="https://placehold.co/600x600/f3d9e9/9c4d7b?text=CO2+%E2%99%A5"
+                alt="CO2 music artwork">
+
+            <h3>CO2</h3>
+
+            <p class="artist">Prateek Kuhad</p>
+
+            <p style="font-size:13px;color:#aa91a3;margin-top:12px;">
+                A little melody, just for you 🌸
+            </p>
+
+            <a
+                class="spotify-btn"
+                href="https://open.spotify.com/search/CO2%20Prateek%20Kuhad"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                ▶️ Listen on Spotify
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GIFT SECTION -->
+
+<section class="gift-section">
+
+    <div class="container">
+
+        <div class="section-icon">🎁</div>
+
+        <h2>Choose Your Gift</h2>
+
+        <p class="description">
+            I also have a little gift for you.
+            But I want you to choose what you would
+            love to receive.
+        </p>
+
+        <div class="gift-grid">
+
+            <div class="gift"
+            onclick="selectGift(this, 'Flowers 🌹')">
+
+                <span class="gift-icon">🌹</span>
+                <strong>Beautiful Flowers</strong>
+
+            </div>
+
+            <div class="gift"
+            onclick="selectGift(this, 'Chocolate 🍫')">
+
+                <span class="gift-icon">🍫</span>
+                <strong>Chocolate</strong>
+
+            </div>
+
+            <div class="gift"
+            onclick="selectGift(this, 'Teddy Bear 🧸')">
+
+                <span class="gift-icon">🧸</span>
+                <strong>Teddy Bear</strong>
+
+            </div>
+
+            <div class="gift"
+            onclick="selectGift(this, 'Perfume 💝')">
+
+                <span class="gift-icon">💝</span>
+                <strong>Perfume</strong>
+
+            </div>
+
+        </div>
+
+        <div id="gift-result">
+            Choose your favourite gift ❤️
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL MESSAGE -->
+
+<section class="final-section">
+
+    <div class="container">
+
+        <div class="section-icon">💖</div>
+
+        <h2>Stay Beautiful, Doreen!</h2>
+
+        <p class="description">
+            Whatever you choose, I hope this little
+            surprise makes you smile.
+            <br><br>
+            Keep smiling, keep shining and always
+            remember that you are appreciated.
+        </p>
+
+        <div class="message-card">
+
+            <h3 style="color:#c84e8b;">
+                With love and friendship ❤️
+            </h3>
+
+            <p style="margin-top:12px;">
+                Your friend,<br>
+                <strong>Sebastian.</strong>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>Designed with ❤️ and a little bit of code.</p>
+
+    <p>©️ 2026 Sebastian | For Doreen 🌸</p>
+
+</footer>
+
+
+<script>
+
+let chosenGift = "";
+
+function openSurprise() {
+
+    document.getElementById("message")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+function reply(message) {
+
+    document.getElementById("answer").innerHTML =
+        message + "<br><br>Thank you for your reply! 💕";
+
+}
+
+function selectGift(element, gift) {
+
+    document.querySelectorAll(".gift").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    element.classList.add("active");
+
+    chosenGift = gift;
+
+    document.getElementById("gift-result").innerHTML =
+        "Your choice: " + gift + " ❤️";
+
+}
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const symbols = ["❤️", "💕", "🌸", "💗"];
+
+    heart.innerHTML =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+
+}
+
+setInterval(createHeart, 900);
+
+</script>
+
+</body>
+</html>
